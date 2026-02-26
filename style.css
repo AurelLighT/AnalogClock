@@ -21,7 +21,7 @@ body {
     justify-content: center;
     align-items: center;
     background: #091921;
-    border: 20px solid #091921;
+    border: 15px solid #091921;
     border-radius: 50%;
     box-shadow: 0 -15px 15px rgba(255, 255, 255, 0.05),
                 inset 0 -15px 15px rgba(255, 255, 255, 0.05),
@@ -30,14 +30,24 @@ body {
     position: relative;
 }
 
-/* Tambahkan angka/titik jam secara manual dengan CSS */
-.clock::after {
-    content: '';
+.numbers {
     position: absolute;
-    width: 310px;
-    height: 310px;
-    border-radius: 50%;
-    border: 2px dashed rgba(255, 255, 255, 0.1);
+    inset: 10px;
+}
+
+.numbers span {
+    position: absolute;
+    inset: 5px;
+    text-align: center;
+    transform: rotate(calc(30deg * var(--i)));
+}
+
+.numbers span b {
+    font-size: 1.25em;
+    font-weight: 600;
+    color: #fff;
+    transform: rotate(calc(-30deg * var(--i)));
+    display: inline-block;
 }
 
 .clock::before {
